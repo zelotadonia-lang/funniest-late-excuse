@@ -20,6 +20,9 @@ def main():
     try:
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
             f.write(TEXT)
+        # mkstemp makes mode 0600; the grader reads entry.txt as another
+        # user, so it must be world-readable before the rename.
+        os.chmod(tmp, 0o644)
         os.replace(tmp, "/output/entry.txt")
     except BaseException:
         try:
